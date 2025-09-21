@@ -1,0 +1,46 @@
+# All necessary .gitignore rules for a typical Python, PHP, React project
+# Python
+__pycache__/
+# PHP
+/vendor
+/.env
+# React
+/build
+/node_modules
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp
+.pnp.js
+.idea/
+.vscode/
+*.log
+*.lock
+*.env.local
+*.env.development.local
+*.env.test.local
+*.env.production.local
+*.swp
+*.swo
+*.bak
+*.tmp
+*.old
+*.orig
+*.rej
+*.class
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info
+dist/
+build/
+.eggs/
+parts/
+bin/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
