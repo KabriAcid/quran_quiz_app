@@ -12,8 +12,6 @@ export interface PaginatedResponse<T> {
   hasMore: boolean;
 }
 
-import { User } from "./user";
-
 export interface AuthResponse {
   user: User;
   token: string;

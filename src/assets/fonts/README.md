@@ -1,17 +1,5 @@
-# Ginto Font Files
+## Sources of Quiz Questions
 
-Place your Ginto font files in this directory:
-
-- Ginto-Regular.woff2
-- Ginto-Regular.woff
-- Ginto-Medium.woff2
-- Ginto-Medium.woff
-- Ginto-Bold.woff2
-- Ginto-Bold.woff
-
-The CSS in `src/index.css` is already configured to load these fonts.
-
-If you don't have the Ginto font files, you can:
-1. Purchase them from the official source
-2. Use a similar font like Inter or System UI as fallback
-3. Update the font-family in `tailwind.config.js` to use available fonts
+[https://backtojannah.com/100-questions-on-quran/]
+[http://nouracademy.com/article/100-Question-Learning-Quran]
+[https://quranicquizzes.com/]

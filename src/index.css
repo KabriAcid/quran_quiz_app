@@ -2,12 +2,30 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
-/* Ginto Variable Font */
+/* Ginto Font Face */
 @font-face {
   font-family: "Ginto";
-  src: url("./assets/fonts/Ginto-Copilot-Upright-Variable.woff2")
-    format("woff2-variations");
-  font-weight: 300 700;
+  src: url("./assets/fonts/Ginto-Regular.woff2") format("woff2"),
+    url("./assets/fonts/Ginto-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ginto";
+  src: url("./assets/fonts/Ginto-Medium.woff2") format("woff2"),
+    url("./assets/fonts/Ginto-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ginto";
+  src: url("./assets/fonts/Ginto-Bold.woff2") format("woff2"),
+    url("./assets/fonts/Ginto-Bold.woff") format("woff");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -25,7 +43,7 @@ body {
   font-family: "Ginto", system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   color: #1e293b;
-  background: #f8fafc;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
   min-height: 100vh;
 }
 
@@ -49,7 +67,7 @@ body {
 
 /* Utility Classes */
 .text-gradient {
-  background: linear-gradient(135deg, #0284c7, #0369a1);
+  background: linear-gradient(135deg, #0ea5e9, #d946ef);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -73,69 +91,14 @@ body {
 /* Islamic Pattern Background */
 .islamic-bg {
   background-image: radial-gradient(
-      circle at 20% 30%,
-      rgba(2, 132, 199, 0.08) 0%,
-      transparent 40%
+      circle at 25% 25%,
+      rgba(14, 165, 233, 0.1) 0%,
+      transparent 50%
     ),
     radial-gradient(
-      circle at 80% 70%,
-      rgba(3, 105, 161, 0.06) 0%,
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 40% 80%,
-      rgba(7, 89, 133, 0.04) 0%,
-      transparent 40%
-    );
-}
-
-.geometric-bg {
-  background-image: linear-gradient(
-      30deg,
-      rgba(2, 132, 199, 0.03) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgba(2, 132, 199, 0.03) 87.5%,
-      rgba(2, 132, 199, 0.03)
-    ),
-    linear-gradient(
-      150deg,
-      rgba(2, 132, 199, 0.03) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgba(2, 132, 199, 0.03) 87.5%,
-      rgba(2, 132, 199, 0.03)
-    ),
-    linear-gradient(
-      30deg,
-      rgba(2, 132, 199, 0.03) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgba(2, 132, 199, 0.03) 87.5%,
-      rgba(2, 132, 199, 0.03)
-    ),
-    linear-gradient(
-      150deg,
-      rgba(2, 132, 199, 0.03) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgba(2, 132, 199, 0.03) 87.5%,
-      rgba(2, 132, 199, 0.03)
-    );
-  background-size: 80px 140px;
-  background-position: 0 0, 0 0, 40px 70px, 40px 70px;
-}
-
-.elegance-bg {
-  background: radial-gradient(
-      ellipse at top,
-      rgba(2, 132, 199, 0.05) 0%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse at bottom,
-      rgba(3, 105, 161, 0.03) 0%,
-      transparent 60%
+      circle at 75% 75%,
+      rgba(217, 70, 239, 0.1) 0%,
+      transparent 50%
     );
 }
 

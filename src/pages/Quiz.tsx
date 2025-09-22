@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Clock, Flag, CheckCircle } from "lucide-react";
-import { useQuiz } from "../context/QuizContext";
-import { Quiz as QuizType } from "../types/quiz";
-import Button from "../components/ui/Button";
-import ScoreBoard from "../components/ScoreBoard";
-import Modal from "../components/ui/Modal";
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Clock, Flag, CheckCircle } from 'lucide-react';
+import { useQuiz } from '../context/QuizContext';
+import { Question, Quiz as QuizType } from '../types/quiz';
+import Button from '../components/ui/Button';
+import ScoreBoard from '../components/ScoreBoard';
+import Modal from '../components/ui/Modal';
 
 const Quiz: React.FC = () => {
   const {
@@ -25,52 +25,50 @@ const Quiz: React.FC = () => {
     score,
   } = useQuiz();
 
-  const [selectedAnswer, setSelectedAnswer] = useState<string | number>("");
+  const [selectedAnswer, setSelectedAnswer] = useState<string | number>('');
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [timeWarning, setTimeWarning] = useState(false);
 
   // Mock quiz data - in real app, this would come from API
   const mockQuiz: QuizType = {
-    id: "1",
-    title: "Quran Knowledge Test",
-    description: "Test your knowledge of the Holy Quran",
+    id: '1',
+    title: 'Quran Knowledge Test',
+    description: 'Test your knowledge of the Holy Quran',
     timeLimit: 600, // 10 minutes
-    category: "quran",
-    difficulty: "medium",
+    category: 'quran',
+    difficulty: 'medium',
     totalPoints: 500,
     questions: [
       {
-        id: "1",
-        type: "mcq",
-        question: "How many chapters (Surahs) are there in the Quran?",
-        choices: ["112", "113", "114", "115"],
+        id: '1',
+        type: 'mcq',
+        question: 'How many chapters (Surahs) are there in the Quran?',
+        choices: ['112', '113', '114', '115'],
         correctAnswer: 2,
-        explanation: "The Quran contains 114 chapters (Surahs).",
-        difficulty: "easy",
-        category: "quran",
+        explanation: 'The Quran contains 114 chapters (Surahs).',
+        difficulty: 'easy',
+        category: 'quran',
         points: 10,
       },
       {
-        id: "2",
-        type: "mcq",
+        id: '2',
+        type: 'mcq',
         question: 'Which Surah is known as the "Heart of the Quran"?',
-        choices: ["Al-Fatiha", "Yasin", "Al-Baqarah", "Al-Ikhlas"],
+        choices: ['Al-Fatiha', 'Yasin', 'Al-Baqarah', 'Al-Ikhlas'],
         correctAnswer: 1,
-        explanation:
-          'Surah Yasin is often referred to as the "Heart of the Quran".',
-        difficulty: "medium",
-        category: "quran",
+        explanation: 'Surah Yasin is often referred to as the "Heart of the Quran".',
+        difficulty: 'medium',
+        category: 'quran',
         points: 15,
       },
       {
-        id: "3",
-        type: "fill-blank",
-        question:
-          'Complete the verse: "And whoever relies upon Allah - then He is _______ for him."',
-        correctAnswer: "sufficient",
-        explanation: "The complete verse is from Surah At-Talaq (65:3).",
-        difficulty: "medium",
-        category: "quran",
+        id: '3',
+        type: 'fill-blank',
+        question: 'Complete the verse: "And whoever relies upon Allah - then He is _______ for him."',
+        correctAnswer: 'sufficient',
+        explanation: 'The complete verse is from Surah At-Talaq (65:3).',
+        difficulty: 'medium',
+        category: 'quran',
         points: 20,
       },
     ],
@@ -95,7 +93,7 @@ const Quiz: React.FC = () => {
     const currentQuestion = getCurrentQuestion();
     if (currentQuestion) {
       const savedAnswer = answers[currentQuestion.id];
-      setSelectedAnswer(savedAnswer || "");
+      setSelectedAnswer(savedAnswer || '');
     }
   }, [currentQuestionIndex, answers, getCurrentQuestion]);
 
@@ -123,13 +121,9 @@ const Quiz: React.FC = () => {
           <div className="w-20 h-20 bg-gradient-to-br from-success-500 to-success-600 rounded-full mx-auto mb-6 flex items-center justify-center animate-bounce-gentle">
             <CheckCircle className="w-10 h-10 text-white" />
           </div>
-          <h2 className="text-2xl font-bold text-spiritual-900 mb-2">
-            Quiz Completed!
-          </h2>
-          <p className="text-spiritual-600 mb-6">
-            Congratulations! You have completed the quiz.
-          </p>
-
+          <h2 className="text-2xl font-bold text-spiritual-900 mb-2">Quiz Completed!</h2>
+          <p className="text-spiritual-600 mb-6">Congratulations! You have completed the quiz.</p>
+          
           <div className="space-y-4 mb-8">
             <div className="flex justify-between items-center py-2 border-b border-spiritual-200">
               <span className="text-spiritual-600">Final Score:</span>
@@ -137,18 +131,12 @@ const Quiz: React.FC = () => {
             </div>
             <div className="flex justify-between items-center py-2 border-b border-spiritual-200">
               <span className="text-spiritual-600">Correct Answers:</span>
-              <span className="font-bold text-success-600">
-                {getCorrectAnswersCount()}/{currentQuiz.questions.length}
-              </span>
+              <span className="font-bold text-success-600">{getCorrectAnswersCount()}/{currentQuiz.questions.length}</span>
             </div>
             <div className="flex justify-between items-center py-2">
               <span className="text-spiritual-600">Accuracy:</span>
               <span className="font-bold text-spiritual-900">
-                {Math.round(
-                  (getCorrectAnswersCount() / currentQuiz.questions.length) *
-                    100
-                )}
-                %
+                {Math.round((getCorrectAnswersCount() / currentQuiz.questions.length) * 100)}%
               </span>
             </div>
           </div>
@@ -184,9 +172,8 @@ const Quiz: React.FC = () => {
     setShowConfirmModal(false);
   };
 
-  const isLastQuestion =
-    currentQuestionIndex === currentQuiz.questions.length - 1;
-  const canGoNext = selectedAnswer !== "";
+  const isLastQuestion = currentQuestionIndex === currentQuiz.questions.length - 1;
+  const canGoNext = selectedAnswer !== '';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-secondary-50 pt-20 pb-8">
@@ -203,16 +190,11 @@ const Quiz: React.FC = () => {
                 <ArrowLeft className="w-5 h-5" />
                 <span>Back</span>
               </button>
-
+              
               <div className="flex items-center space-x-2 text-spiritual-600">
                 <Clock className="w-5 h-5" />
-                <span
-                  className={`font-mono ${
-                    timeRemaining < 60 ? "text-error-600" : ""
-                  }`}
-                >
-                  {Math.floor(timeRemaining / 60)}:
-                  {(timeRemaining % 60).toString().padStart(2, "0")}
+                <span className={`font-mono ${timeRemaining < 60 ? 'text-error-600' : ''}`}>
+                  {Math.floor(timeRemaining / 60)}:{(timeRemaining % 60).toString().padStart(2, '0')}
                 </span>
               </div>
             </div>
@@ -220,10 +202,7 @@ const Quiz: React.FC = () => {
             {/* Progress Bar */}
             <div className="space-y-2">
               <div className="flex justify-between text-sm text-spiritual-600">
-                <span>
-                  Question {currentQuestionIndex + 1} of{" "}
-                  {currentQuiz.questions.length}
-                </span>
+                <span>Question {currentQuestionIndex + 1} of {currentQuiz.questions.length}</span>
                 <span>{Math.round(getProgress())}% Complete</span>
               </div>
               <div className="progress-bar">
@@ -259,41 +238,38 @@ const Quiz: React.FC = () => {
 
                   {/* Answer Options */}
                   <div className="space-y-3">
-                    {currentQuestion.type === "mcq" &&
-                      currentQuestion.choices && (
-                        <>
-                          {currentQuestion.choices.map((choice, index) => (
-                            <motion.button
-                              key={index}
-                              whileHover={{ scale: 1.02 }}
-                              whileTap={{ scale: 0.98 }}
-                              onClick={() => handleAnswerSelect(index)}
-                              className={`w-full p-4 text-left rounded-xl border-2 transition-all ${
+                    {currentQuestion.type === 'mcq' && currentQuestion.choices && (
+                      <>
+                        {currentQuestion.choices.map((choice, index) => (
+                          <motion.button
+                            key={index}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            onClick={() => handleAnswerSelect(index)}
+                            className={`w-full p-4 text-left rounded-xl border-2 transition-all ${
+                              selectedAnswer === index
+                                ? 'border-primary-500 bg-primary-50 text-primary-700'
+                                : 'border-spiritual-200 bg-white hover:border-spiritual-300'
+                            }`}
+                          >
+                            <div className="flex items-center space-x-3">
+                              <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
                                 selectedAnswer === index
-                                  ? "border-primary-500 bg-primary-50 text-primary-700"
-                                  : "border-spiritual-200 bg-white hover:border-spiritual-300"
-                              }`}
-                            >
-                              <div className="flex items-center space-x-3">
-                                <div
-                                  className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
-                                    selectedAnswer === index
-                                      ? "border-primary-500 bg-primary-500"
-                                      : "border-spiritual-300"
-                                  }`}
-                                >
-                                  {selectedAnswer === index && (
-                                    <div className="w-2 h-2 bg-white rounded-full" />
-                                  )}
-                                </div>
-                                <span className="font-medium">{choice}</span>
+                                  ? 'border-primary-500 bg-primary-500'
+                                  : 'border-spiritual-300'
+                              }`}>
+                                {selectedAnswer === index && (
+                                  <div className="w-2 h-2 bg-white rounded-full" />
+                                )}
                               </div>
-                            </motion.button>
-                          ))}
-                        </>
-                      )}
+                              <span className="font-medium">{choice}</span>
+                            </div>
+                          </motion.button>
+                        ))}
+                      </>
+                    )}
 
-                    {currentQuestion.type === "fill-blank" && (
+                    {currentQuestion.type === 'fill-blank' && (
                       <div>
                         <input
                           type="text"
@@ -352,19 +328,17 @@ const Quiz: React.FC = () => {
 
             {/* Question Navigator */}
             <div className="quiz-card">
-              <h3 className="font-semibold text-spiritual-900 mb-4">
-                Questions
-              </h3>
+              <h3 className="font-semibold text-spiritual-900 mb-4">Questions</h3>
               <div className="grid grid-cols-5 gap-2">
                 {currentQuiz.questions.map((_, index) => (
                   <button
                     key={index}
                     className={`w-10 h-10 rounded-lg text-sm font-medium transition-all ${
                       index === currentQuestionIndex
-                        ? "bg-primary-500 text-white"
+                        ? 'bg-primary-500 text-white'
                         : answers[currentQuiz.questions[index].id]
-                        ? "bg-success-100 text-success-700 border border-success-300"
-                        : "bg-spiritual-100 text-spiritual-600 hover:bg-spiritual-200"
+                        ? 'bg-success-100 text-success-700 border border-success-300'
+                        : 'bg-spiritual-100 text-spiritual-600 hover:bg-spiritual-200'
                     }`}
                   >
                     {index + 1}
@@ -384,15 +358,10 @@ const Quiz: React.FC = () => {
       >
         <div className="space-y-4">
           <p className="text-spiritual-600">
-            Are you sure you want to submit your quiz? You won't be able to
-            change your answers after submission.
+            Are you sure you want to submit your quiz? You won't be able to change your answers after submission.
           </p>
           <div className="flex space-x-3">
-            <Button
-              variant="secondary"
-              onClick={() => setShowConfirmModal(false)}
-              className="flex-1"
-            >
+            <Button variant="secondary" onClick={() => setShowConfirmModal(false)} className="flex-1">
               Cancel
             </Button>
             <Button variant="primary" onClick={handleSubmit} className="flex-1">
