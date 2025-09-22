@@ -1,61 +1,60 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Eye, EyeOff, Facebook, Chrome, ArrowLeft } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import Button from '../components/ui/Button';
-import Input from '../components/ui/Input';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Facebook, Chrome, ArrowLeft } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
+import Button from "../components/ui/Button";
+import Input from "../components/ui/Input";
 
 const Login: React.FC = () => {
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
+    email: "",
+    password: "",
     rememberMe: false,
   });
-  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const { login, loginWithGoogle, loginWithFacebook, isLoading } = useAuth();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? checked : value,
+      [name]: type === "checkbox" ? checked : value,
     }));
-    
+
     // Clear error when user starts typing
     if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
+      setErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
-    
+
     if (!formData.email) {
-      newErrors.email = 'Email is required';
+      newErrors.email = "Email is required";
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email';
+      newErrors.email = "Please enter a valid email";
     }
-    
+
     if (!formData.password) {
-      newErrors.password = 'Password is required';
+      newErrors.password = "Password is required";
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
-    
+
     try {
       await login(formData.email, formData.password, formData.rememberMe);
       // Redirect will be handled by auth context
-      window.location.href = '/';
+      window.location.href = "/";
     } catch (error) {
-      setErrors({ general: 'Invalid email or password' });
+      setErrors({ general: "Invalid email or password" });
     }
   };
 
@@ -80,8 +79,12 @@ const Login: React.FC = () => {
         >
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-2xl font-bold text-spiritual-900 mb-2">Sign In</h1>
-            <p className="text-spiritual-600">Welcome back you've been missed</p>
+            <h1 className="text-2xl font-bold text-spiritual-900 mb-2">
+              Sign In
+            </h1>
+            <p className="text-spiritual-600">
+              Welcome back you've been missed
+            </p>
           </div>
 
           {/* Form */}
@@ -128,7 +131,10 @@ const Login: React.FC = () => {
                 />
                 <span className="text-sm text-spiritual-600">Remember Me</span>
               </label>
-              <a href="/forgot-password" className="text-sm text-primary-600 hover:text-primary-700">
+              <a
+                href="/forgot-password"
+                className="text-sm text-primary-600 hover:text-primary-700"
+              >
                 Forgot Password?
               </a>
             </div>
@@ -147,7 +153,9 @@ const Login: React.FC = () => {
                 <div className="w-full border-t border-spiritual-200" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-spiritual-500">Or with</span>
+                <span className="px-2 bg-white text-spiritual-500">
+                  Or with
+                </span>
               </div>
             </div>
 
@@ -173,8 +181,13 @@ const Login: React.FC = () => {
             </div>
 
             <div className="text-center">
-              <span className="text-spiritual-600">Don't have an account? </span>
-              <a href="/register" className="text-primary-600 hover:text-primary-700 font-medium">
+              <span className="text-spiritual-600">
+                Don't have an account?{" "}
+              </span>
+              <a
+                href="/register"
+                className="text-primary-600 hover:text-primary-700 font-medium"
+              >
                 Sign Up
               </a>
             </div>

@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useReducer, useEffect } from 'react';
-import { User } from '../types/user';
+import React, { createContext, useContext, useReducer, useEffect } from "react";
+import { User } from "../types/user";
 
 interface AuthState {
   user: User | null;
@@ -9,11 +9,11 @@ interface AuthState {
 }
 
 type AuthAction =
-  | { type: 'LOGIN_START' }
-  | { type: 'LOGIN_SUCCESS'; payload: { user: User; token: string } }
-  | { type: 'LOGIN_FAILURE' }
-  | { type: 'LOGOUT' }
-  | { type: 'SET_LOADING'; payload: boolean };
+  | { type: "LOGIN_START" }
+  | { type: "LOGIN_SUCCESS"; payload: { user: User; token: string } }
+  | { type: "LOGIN_FAILURE" }
+  | { type: "LOGOUT" }
+  | { type: "SET_LOADING"; payload: boolean };
 
 const initialState: AuthState = {
   user: null,
@@ -24,9 +24,9 @@ const initialState: AuthState = {
 
 const authReducer = (state: AuthState, action: AuthAction): AuthState => {
   switch (action.type) {
-    case 'LOGIN_START':
+    case "LOGIN_START":
       return { ...state, isLoading: true };
-    case 'LOGIN_SUCCESS':
+    case "LOGIN_SUCCESS":
       return {
         ...state,
         user: action.payload.user,
@@ -34,11 +34,11 @@ const authReducer = (state: AuthState, action: AuthAction): AuthState => {
         isAuthenticated: true,
         isLoading: false,
       };
-    case 'LOGIN_FAILURE':
+    case "LOGIN_FAILURE":
       return { ...state, isLoading: false };
-    case 'LOGOUT':
+    case "LOGOUT":
       return { ...initialState, isLoading: false };
-    case 'SET_LOADING':
+    case "SET_LOADING":
       return { ...state, isLoading: action.payload };
     default:
       return state;
@@ -46,7 +46,11 @@ const authReducer = (state: AuthState, action: AuthAction): AuthState => {
 };
 
 interface AuthContextType extends AuthState {
-  login: (email: string, password: string, rememberMe?: boolean) => Promise<void>;
+  login: (
+    email: string,
+    password: string,
+    rememberMe?: boolean
+  ) => Promise<void>;
   register: (email: string, password: string, name: string) => Promise<void>;
   logout: () => void;
   loginWithGoogle: () => Promise<void>;
@@ -58,7 +62,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error("useAuth must be used within an AuthProvider");
   }
   return context;
 };
@@ -72,89 +76,93 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   useEffect(() => {
     // Check for stored token on app load
-    const token = localStorage.getItem('auth_token');
-    const userData = localStorage.getItem('user_data');
-    
+    const token = localStorage.getItem("auth_token");
+    const userData = localStorage.getItem("user_data");
+
     if (token && userData) {
       try {
         const user = JSON.parse(userData);
-        dispatch({ type: 'LOGIN_SUCCESS', payload: { user, token } });
+        dispatch({ type: "LOGIN_SUCCESS", payload: { user, token } });
       } catch (error) {
-        localStorage.removeItem('auth_token');
-        localStorage.removeItem('user_data');
+        localStorage.removeItem("auth_token");
+        localStorage.removeItem("user_data");
       }
     }
-    
-    dispatch({ type: 'SET_LOADING', payload: false });
+
+    dispatch({ type: "SET_LOADING", payload: false });
   }, []);
 
-  const login = async (email: string, password: string, rememberMe = false) => {
-    dispatch({ type: 'LOGIN_START' });
-    
+  const login = async (
+    email: string,
+    _password: string,
+    rememberMe = false
+  ) => {
+    dispatch({ type: "LOGIN_START" });
+
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
       const mockUser: User = {
-        id: '1',
+        id: "1",
         email,
-        name: email.split('@')[0],
+        name: email.split("@")[0],
         createdAt: new Date(),
         lastLoginAt: new Date(),
       };
-      
-      const token = 'mock_jwt_token';
-      
+
+      const token = "mock_jwt_token";
+
       if (rememberMe) {
-        localStorage.setItem('auth_token', token);
-        localStorage.setItem('user_data', JSON.stringify(mockUser));
+        localStorage.setItem("auth_token", token);
+        localStorage.setItem("user_data", JSON.stringify(mockUser));
       }
-      
-      dispatch({ type: 'LOGIN_SUCCESS', payload: { user: mockUser, token } });
+
+      dispatch({ type: "LOGIN_SUCCESS", payload: { user: mockUser, token } });
     } catch (error) {
-      dispatch({ type: 'LOGIN_FAILURE' });
+      dispatch({ type: "LOGIN_FAILURE" });
       throw error;
     }
   };
 
-  const register = async (email: string, password: string, name: string) => {
-    dispatch({ type: 'LOGIN_START' });
-    
+  const register = async (email: string, _password: string, name: string) => {
+    dispatch({ type: "LOGIN_START" });
+
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
       const mockUser: User = {
-        id: '1',
+        id: "1",
         email,
         name,
         createdAt: new Date(),
         lastLoginAt: new Date(),
       };
-      
-      const token = 'mock_jwt_token';
-      
-      dispatch({ type: 'LOGIN_SUCCESS', payload: { user: mockUser, token } });
+
+      const token = "mock_jwt_token";
+
+      dispatch({ type: "LOGIN_SUCCESS", payload: { user: mockUser, token } });
     } catch (error) {
-      dispatch({ type: 'LOGIN_FAILURE' });
+      dispatch({ type: "LOGIN_FAILURE" });
       throw error;
     }
   };
 
   const logout = () => {
-    localStorage.removeItem('auth_token');
-    localStorage.removeItem('user_data');
-    dispatch({ type: 'LOGOUT' });
+    localStorage.removeItem("auth_token");
+    localStorage.removeItem("user_data");
+    dispatch({ type: "LOGOUT" });
   };
 
   const loginWithGoogle = async () => {
     // Implement Google OAuth
-    console.log('Google login not implemented');
+    console.log("Google login not implemented");
   };
 
   const loginWithFacebook = async () => {
     // Implement Facebook OAuth
-    console.log('Facebook login not implemented');
+    console.log("Facebook login not implemented");
   };
 
   const value: AuthContextType = {
@@ -166,9 +174,5 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     loginWithFacebook,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

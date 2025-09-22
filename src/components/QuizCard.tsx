@@ -1,8 +1,8 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Clock, Star, Users, ArrowRight } from 'lucide-react';
-import { Quiz } from '../types/quiz';
-import Button from './ui/Button';
+import React from "react";
+import { motion } from "framer-motion";
+import { Clock, Star, Users, ArrowRight } from "lucide-react";
+import { Quiz } from "../types/quiz";
+import Button from "./ui/Button";
 
 interface QuizCardProps {
   quiz: Quiz;
@@ -12,20 +12,20 @@ interface QuizCardProps {
 const QuizCard: React.FC<QuizCardProps> = ({ quiz, onStart }) => {
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'easy':
-        return 'text-success-600 bg-success-100';
-      case 'medium':
-        return 'text-warning-600 bg-warning-100';
-      case 'hard':
-        return 'text-error-600 bg-error-100';
+      case "easy":
+        return "text-success-600 bg-success-100";
+      case "medium":
+        return "text-warning-600 bg-warning-100";
+      case "hard":
+        return "text-error-600 bg-error-100";
       default:
-        return 'text-spiritual-600 bg-spiritual-100';
+        return "text-spiritual-600 bg-spiritual-100";
     }
   };
 
-  const getCategoryIcon = (category: string) => {
+  const getCategoryIcon = (_category: string) => {
     // You can add different icons for different categories
-    return '📖';
+    return "📖";
   };
 
   return (
@@ -44,10 +44,16 @@ const QuizCard: React.FC<QuizCardProps> = ({ quiz, onStart }) => {
             <h3 className="font-semibold text-spiritual-900 group-hover:text-primary-600 transition-colors">
               {quiz.title}
             </h3>
-            <p className="text-sm text-spiritual-500 capitalize">{quiz.category.replace('-', ' ')}</p>
+            <p className="text-sm text-spiritual-500 capitalize">
+              {quiz.category.replace("-", " ")}
+            </p>
           </div>
         </div>
-        <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${getDifficultyColor(quiz.difficulty)}`}>
+        <span
+          className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${getDifficultyColor(
+            quiz.difficulty
+          )}`}
+        >
           {quiz.difficulty}
         </span>
       </div>
@@ -60,7 +66,11 @@ const QuizCard: React.FC<QuizCardProps> = ({ quiz, onStart }) => {
         <div className="flex items-center space-x-4">
           <div className="flex items-center space-x-1">
             <Clock className="w-4 h-4" />
-            <span>{quiz.timeLimit ? `${Math.floor(quiz.timeLimit / 60)}m` : 'No limit'}</span>
+            <span>
+              {quiz.timeLimit
+                ? `${Math.floor(quiz.timeLimit / 60)}m`
+                : "No limit"}
+            </span>
           </div>
           <div className="flex items-center space-x-1">
             <Star className="w-4 h-4" />

@@ -68,7 +68,7 @@ const Home: React.FC = () => {
     },
   ];
 
-  const handleStartQuiz = (quiz: Quiz) => {
+  const handleStartQuiz = (_quiz: Quiz) => {
     // Navigate to quiz page
     window.location.href = "/quiz";
   };
